@@ -107,8 +107,8 @@ Fresh-clone-installbar: ja — Clone anywhere → `./install.sh` (Deps vorhanden
 
 ## 6. Verify
 
-- `git init` + `.gitignore` + 502 getrackte Dateien + README/LICENSE/CREDITS/install.sh ✓
+- `git init` + `.gitignore` + 502 getrackte Dateien + README/LICENSE/CREDITS/install.sh ✓ — **Commit `9d6abdb`** (502 files, 129 817 insertions, Clean-Tree).
 - Scrub-Grep auf getrackte Dateien: `192·168|werner**|/home/<user>|<nas>|<user>` → **0 Treffer**; `ses·[0-9a-f]{8}` → **0 Treffer** (bare `ses·` = word-internal-False-Positives in Upstream-Tests, §2) ✓
 - Ignored-Check: `git status --ignored` → bin/obj/__pycache__/venv/profiles/src-open/tdp-port-Artefakte ✓
-- `install.sh --help` ✓; Voll-Lauf: siehe Commit-Kontext (slimit-Rebuild mit gepatchtem `GpuControlService.cs` → Resolver; Daemon-Restart; Tuner-Install) ✓
+- `install.sh --help` ✓; **Voll-Lauf `--skip-vbios`:** Steps 1–3 pass (nvbios 0.1.11 present → skip; Driver-Source present → skip); Step 4: **beide dotnet-Publishes ERFOLGREICH** (gepatchtes `GpuControlService.cs` kompiliert 0W/0E — Resolver-Change valide); Install+Restart erfordern interaktive Elevation (pkexec-Prompt) → Elevation-Schritt completet durch User (Steps idempotent; Re-Run möglich) ✓
 - Report: `docs/GIT-PACKAGING.md` (dieses File) + `TASKS.md` T21-Entry (vor `## Befunde`) ✓
