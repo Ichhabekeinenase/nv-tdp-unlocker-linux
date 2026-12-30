@@ -195,3 +195,24 @@ Datum: 2026-12-30 · Sub-Agent T22 · Repo: `~/nv-tdp-unlocker-linux` (branch `m
   ("Sent mem-temp fan curve request to daemon" = Telemetrie/Daemon-Interaktion
   ✓); **AT-SPI frame 'sLimit' FOUND** ✓; slimitd+GUI matching (gleiche
   slimit-src-Source, Daemon-Interaktion funktioniert) ✓.
+## 10. README-Disclaimer (Addendum #5 — Test-Env + keine Garantie)
+
+User (exakt): *"sag das es unter Proxmox mit Zagitta GPU Unlock läuft, und das
+alles in einer Virtuellen Maschine läuft, und das es nur so getestet wurde. und
+das es absolout keine Garantie gibt."*
+
+- **README-Sektion "Notice — Test-Environment & Warranty (Disclaimer)"** in
+  **beide** Repos, prominent (nv-tdp: vor "Bausteine"; slimit: am Ende):
+  - **DE:** Verifiziert unter **Proxmox** mit **Zagitta GPU Unlock** — alles in
+    einer **Virtuellen Maschine**, **nur so getestet**; andere Setups
+    (Bare-Metal/andere Hosts) nicht getestet; **absolut keine Garantie**
+    ("AS IS", → `LICENSE`: MIT-Warranty-Clausel + "No AI warranty").
+  - **EN:** spiegelbildlich (Proxmox + Zagitta GPU Unlock, virtual machine,
+    tested only that way, absolutely no warranty).
+- **Konsistenz:** nv-tdp README OS/Kernel-Bullet ("Getestete Umgebung") →
+  VM/Proxmox-Referenz + Notice-Pointer; slimit-README-Notice verlinkt auf das
+  Companion-Repo (bidir konsistent). LICENSE "No-AI-Warranty"-Clause bleibt
+  unverändert — Disclaimer ergänzt Test-Env-Limitation ("keine Garantie").
+- **Commits+Push:** nv-tdp-unlocker-linux `main` + slimit `master` (URL-Token
+  `x-access-token:<PAT>@github.com`, PAT nur Command-Arg). Token-Scrub:
+  `git ls-files | grep github_pat` → beide Repos leer.

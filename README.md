@@ -11,6 +11,22 @@ Portabel: Repo anywhere klonen, `./install.sh` — keine hardcoded Pfade, keine
 persönlichen System-Fakten im Weg (GPU-Werte werden zur Laufzeit detectet;
 Referenz-Werte stehen als Beispiel in `CREDITS.md` / hier unten).
 
+## Notice — Test-Environment & Warranty (Disclaimer)
+
+**DE — Test-Umgebung & Garantie:** Verifiziert unter **Proxmox** mit
+**Zagitta GPU Unlock** — alles läuft in einer **Virtuellen Maschine** und wurde
+**nur so getestet** (Proxmox + VM + Zagitta GPU Unlock). Andere Setups
+(Bare-Metal, andere Hosts/Hypervisoren) wurden **nicht** getestet. **Absolut
+keine Garantie** — "AS IS", ohne Mängelgewähr (→ `LICENSE`: MIT-Warranty-
+Clausel + "No AI warranty").
+
+**EN — Test environment & warranty:** Verified under **Proxmox** with **Zagitta
+GPU Unlock** — everything runs in a **virtual machine** and was tested **only
+that way** (Proxmox + VM + Zagitta GPU Unlock). Other setups (bare-metal, other
+hosts/hypervisors) were **not** tested. **Absolutely no warranty** — "AS IS",
+without warranty of any kind (see `LICENSE`: MIT warranty clause + "No AI
+warranty").
+
 ## Bausteine
 
 - **Stage 2 — Power-Limit (VBIOS-Override):** `tdp-port/nv_tdp_unlocker_linux.py`
@@ -136,7 +152,8 @@ Xvfb (echter X-Server) gibt echte Pixels.
   (615+/620.x) sind Voraussetzung für VIX-Loader/VBIOS-Override.
   Zusätzlich auf der Referenz-Board: DKMS `gpu-unlock/2.0.0` (BF16-Unlock
   vor Treiberload — Stufe-1-Äquivalent).
-- **OS/Kernel:** Ubuntu 26.04.1 LTS, Kernel `7.0.0-56-generic`, Secure Boot aus.
+- **OS/Kernel:** Ubuntu 26.04.1 LTS — **in Virtueller Maschine (Proxmox-Host,
+  `Zagitta GPU Unlock`; siehe Notice)**; Kernel `7.0.0-56-generic`, Secure Boot aus.
 - **GPU:** RTX 3090 (GA102, Subsystem `1462:3882`, BDF `0000:01:00.0`,
   MSI Suprim X). Payload: `payloads/msi-rtx3090-suprim-x-ampere-relocated-v1-500w.rom`
   (495 104 B, 500 W). Andere GPUs: eigenes Payload erzeugen; BDF/Payload werden
