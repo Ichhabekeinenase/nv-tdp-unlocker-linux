@@ -18,10 +18,13 @@ Datum: 2026-12-30 · Sub-Agent T22 · Repo: `~/nv-tdp-unlocker-linux` (branch `m
 - **Commits:** `9d6abdb` (T21 packaging) + `8adf169` (T21 addendum) + T22-Commit
   (README/AI-Attribution/Report).
 
-## 2. Issue auf `hawtmale-oss/nv-tdp-unlocker` — STATUS: BLOCKED (PAT-Scope)
+## 2. Issue auf `hawtmale-oss/nv-tdp-unlocker` — STATUS: BLOCKED (PAT-Scope) → Fallback: Text finalisiert, manual-post ready (Addendum #6)
 
 - `POST /repos/hawtmale-oss/nv-tdp-unlocker/issues` → **403 "Resource not
-  accessible by personal access token"** (2 Versuche → 2x-Regel: konkludiert).
+  accessible by personal access token"** (fine-grained PAT deckt nur eigene
+  Repos). POST-Versuche über die Addenda hinweg → 2x-Regel (kein dritter
+  Versuch) → **Fallback: finalisierter Text ready-to-paste**; User postet
+  manuell via Web-UI (kein PAT nötig).
 - Diagnose: Issue-POST auf **eigenem** Repo → **201** ✓ (Issues:write ok);
   `hawtmale-oss`-Repo → 403 ⇒ fine-grained PAT deckt nur **eigene Repos** ab
   (Repo-Selection ohne `hawtmale-oss/nv-tdp-unlocker`).
@@ -68,6 +71,13 @@ Datum: 2026-12-30 · Sub-Agent T22 · Repo: `~/nv-tdp-unlocker-linux` (branch `m
 > on Ubuntu 26.04.1, kernel 7.0.0-56-generic, nvidia-dkms-620-open 620.85.02,
 > Secure Boot off).
 >
+> **Test environment & warranty:** everything was tested under **Proxmox** with
+> **Zagitta GPU Unlock**, all inside a **virtual machine** — verified only that
+> way; other setups (bare-metal, other hosts/hypervisors) not tested.
+> **Absolutely no warranty** ("AS IS"). The slimit enhancements live in a
+> companion fork: **https://github.com/Ichhabekeinenase/slimit** — both repos
+> link to each other.
+>
 > **Questions — would you like to integrate any of this?**
 >
 > 1. Would you take the Linux port into nv-tdp-unlocker (e.g. a linux/ branch,
@@ -89,7 +99,9 @@ Datum: 2026-12-30 · Sub-Agent T22 · Repo: `~/nv-tdp-unlocker-linux` (branch `m
 > https://github.com/Ichhabekeinenase/nv-tdp-unlocker-linux — würdest du die
 > Linux-Teile integrieren wollen (Branch/PR bzw. Verlinkung), oder sie als
 > eigenes Companion-Repo laufen lassen? Lizenz-Frage: MIT (+AI-Attribution-
-> Clause) neben deinem GPL-2.0 — passt das, oder sollen die Ports GPL-2.0 sein?*
+> Clause) neben deinem GPL-2.0 — passt das, oder sollen die Ports GPL-2.0 sein?
+> Test-Env: Proxmox + Zagitta GPU Unlock, alles in einer VM, nur so getestet,
+> absolut keine Garantie.*
 
 ## 3. README-Additionen
 
