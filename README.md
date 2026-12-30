@@ -43,7 +43,7 @@ warranty").
   [`github.com/Ichhabekeinenase/slimit`](https://github.com/Ichhabekeinenase/slimit)
   (Fork von `ssprea/slimit` + T12–T21 Linux-Enhancements: NVVDD/MSVDD-Knobs via
   NVAPI, Tuner-Knob-Bridge (`GpuApplyTunerKnobs`/`GpuGetTunerTelemetry`, Pfad via
-  `SLIMIT_TUNER_SCRIPT`), Live-Telemetrie, Mem-Temp-Fan-Kurven, Experten-Modus,
+  `SLIMIT_TUNER_SCRIPT`), Live-Telemetrie, Fan-Features (Mem-Temp-Kurven add/remove/apply/reset, temp-source-selector, Fan-%-Readout, Fan-Tab, Auto-Reset), Experten-Modus,
   OC-Profile). `install.sh` klont dieses Repo (`SLIMIT_REPO`) → `slimit-src/`
   (gitignored) und baut Daemon+GUI. Bidirektionaler Link: das slimit-Repo
   verlinkt zurück hierher. Patch-Diff (Referenz):
