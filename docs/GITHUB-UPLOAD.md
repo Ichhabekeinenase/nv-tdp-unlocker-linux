@@ -283,3 +283,33 @@ User #9 (exakt): *"Pack noch in die Features das mit den Lüftern rein."*
   (#8+#9 bundled, `db15012..078e45b` master); nv-tdp: `55dac93` (#9 Bausteine,
   `8d099f6..55dac93` main). Token-Scrub: beide Repos `git ls-files | grep
   github_pat` → **0**. Remote-HEAD = Local-HEAD ✓. Status clean ✓.
+
+## 13. "Original Downloads" Check + Fix (Addendum #10)
+
+User (exakt): *"und bei beiden repos nochmal checken, ob da original downloads
+stehen, die funktionieren ja nicht."*
+
+- **Check beide Repos** (Download/Build/Install-Links; HTTP `curl -w %{http_code}`
+  + `git ls-remote`):
+  - **nv-tdp-unlocker-linux:** clean — Install = `git clone
+    https://github.com/Ichhabekeinenase/nv-tdp-unlocker-linux.git` (eigen, 200) +
+    `./install.sh`; `SLIMIT_REPO` Default = `Ichhabekeinenase/slimit.git` (eigen,
+    200). **Keine broken Original-Downloads.**
+  - **slimit:** BROKEN Original-Links (upstream, vom Fork geerbt):
+    - `https://github.com/ssprea/slimit-gpu.git` (Build-Clone, ×2) → **404**
+      (Repo gone; GitHub promptet Username). Build sollte Fork referenzieren.
+    - `cd ssprea-nvidia-control` (×3) → dir-Mismatch (Clone-Dir = `slimit`/`slimit-gpu`).
+    - `https://aur.archlinux.org/slimit-gpu.git` (AUR-Clone) → **curl 404, aber git
+      ls-remote HEAD 26d7944 ✓** (cgit-HEAD-Quirk; Clone funktioniert via git).
+    - `ssprea/snvctl-apt-repo/...` → 200 ✓; `ssprea-nvidia-control/wiki/Customization` → 200 ✓;
+      `aur.archlinux.org/packages/slimit-gpu` → 200 ✓.
+- **Fix (slimit-README):**
+  - Build-Clone (×2): `ssprea/slimit-gpu.git` → **`Ichhabekeinenase/slimit.git`**
+    (Fork, git ls-remote HEAD 078e45b ✓); `cd ssprea-nvidia-control` → **`cd slimit`**.
+  - AUR-Clone: `cd ssprea-nvidia-control` → **`cd slimit-gpu`** (Clone-Dir; AUR-Clone
+    funktioniert via git, HEAD 26d7944 ✓).
+  - Verbleibend `ssprea-nvidia-control`: "Formerly known as" (Name-Note) + wiki-Link
+    (200 ✓) — keine broken Downloads.
+- **Commit+Push:** slimit `master` `078e45b..6b012e8` (URL-Token PAT, Command-Arg
+  only). nv-tdp: README clean (kein Fix) — nur Report. Token-Scrub: beide Repos
+  `git ls-files | grep github_pat` → **0**. Remote-HEAD = Local-HEAD ✓.
