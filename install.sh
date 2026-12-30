@@ -20,6 +20,8 @@
 #   PREFIX              Install prefix (default /usr/local)
 #   TUNER_INSTALL_DIR   Tuner install dir (default $PREFIX/lib/nv-tdp-unlocker/tuner-port)
 #   DRIVER_TAG          open-gpu-kernel-modules tag (default 620.85.02)
+#   SLIMIT_REPO         slimit repo to clone+build (default
+#                       https://github.com/Ichhabekeinenase/slimit.git)
 #   USERSPACE           deb | rpm | pacman | manual (auto-detected)
 #   VBIOS_PAYLOAD       Same as --payload
 #
@@ -27,7 +29,8 @@
 #   1. Dependency check   python3 >= 3.11, .NET SDK, git, make; pkexec recommended
 #   2. nvbios CLI         pipx install ./loader (fallback: pip --user)
 #   3. Driver source      clone NVIDIA/open-gpu-kernel-modules @ $DRIVER_TAG if missing
-#   4. slimit             dotnet publish Daemon+GUI (single-file linux-x64) ->
+#   4. slimit             clone $SLIMIT_REPO if missing, then dotnet publish
+#                         Daemon+GUI (single-file linux-x64) ->
 #                         $PREFIX/bin/{slimitd,slimit-gui} + systemd units +
 #                         SLIMIT_TUNER_SCRIPT drop-in for the daemon
 #   5. Silicon tuner      tuner-port/ga102_tuner_linux.py -> $TUNER_INSTALL_DIR
@@ -43,6 +46,8 @@ TUNER_SCRIPT="$TUNER_INSTALL_DIR/ga102_tuner_linux.py"
 DRIVER_TAG="${DRIVER_TAG:-620.85.02}"
 DRIVER_DIR="$REPO_ROOT/src-open-gpu-kernel-modules-$DRIVER_TAG"
 DRIVER_REPO="https://github.com/NVIDIA/open-gpu-kernel-modules.git"
+SLIMIT_REPO="${SLIMIT_REPO:-https://github.com/Ichhabekeinenase/slimit.git}"
+SLIMIT_DIR="$REPO_ROOT/slimit-src"
 PROFILE_DIR="$REPO_ROOT/profiles/vbios-override"
 VBIOS_PAYLOAD="${VBIOS_PAYLOAD:-}"
 
@@ -125,9 +130,13 @@ if [ "$SKIP_SLIMIT" -eq 1 ]; then
 elif ! have dotnet; then
   warn "dotnet missing — slimit build skipped (install .NET SDK and re-run)"
 else
+  if [ ! -d "$SLIMIT_DIR/SLimit.Daemon" ]; then
+    log "Step 4a: clone slimit ($SLIMIT_REPO) -> $SLIMIT_DIR"
+    git clone --depth 1 "$SLIMIT_REPO" "$SLIMIT_DIR"
+  fi
   for proj in SLimit.Daemon SLimit.Gui; do
     log "dotnet publish $proj (single-file linux-x64)"
-    ( cd "$REPO_ROOT/slimit-src/$proj" \
+    ( cd "$SLIMIT_DIR/$proj" \
       && dotnet publish --configuration Release -r linux-x64 \
            -p:PublishSingleFile=true -p:SelfContained=true \
            -p:IncludeAllContentForSelfExtract=true )

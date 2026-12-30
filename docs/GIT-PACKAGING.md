@@ -82,12 +82,12 @@ Fresh-clone-installbar: ja — Clone anywhere → `./install.sh` (Deps vorhanden
 ## 4. LICENSE-Interpretuld → Interpretation
 
 `LICENSE` = **vollständiger MIT-Lizenztext** (Copyright "2026 nv-tdp-unlocker-linux contributors", neutral — kein personenbezogener Name) **+ "No-Claude / AI-Attribution Clause"** (zusätzlich zu MIT):
-1. **AI-assisted work** — Teile (Ports/Patches/Doku/Packaging) mit AI-Arbeit (Claude+Qwen via Harness) erstellt; AI = Tool, nicht Autor; Copyright bei menschlichen Contributoren + Original-Autoren der geborgten Teile (CREDITS.md).
+1. **AI-assisted work** — Teile (Ports/Patches/Doku/Packaging) mit AI-Arbeit (Qwen4 — `local-ninfer/qwen4-35b-a3b` — via Harness; kein Claude beteiligt) erstellt; AI = Tool, nicht Autor; Copyright bei menschlichen Contributoren + Original-Autoren der geborgten Teile (CREDITS.md).
 2. **No AI warranty** — keine Originalitäts-/Korrektheits-Claim für AI-Teile über das MIT-Disclaimer hinaus; Upstream-Lizenzen gelten wortgleich für Upstream-Anteile.
-3. **Attribution of sources** — Genommenes in CREDITS.mdcredited mit Lizenz + was adaptiert; "No Claude" = Ergebnisse nicht als Claude's Werk ausgeben, keine AI-Attribution an Ideen/Register-Maps/Control-IDs/Algorithmen.
+3. **Attribution of sources** — Genommenes in CREDITS.mdcredited mit Lizenz + was adaptiert; "No Claude" = kein Claude beteiligt (AI-Arbeit = Qwen4 allein); Ergebnisse nicht als AI-Werk ausgeben, keine AI-Attribution an Ideen/Register-Maps/Control-IDs/Algorithmen.
 4. **Redistribution** — Lizenz + Clause + CREDITS.md bleiben intact.
 
-**Interpretation (dokumentiert):** "MIT No Claude Lizenz" = MIT + AI-Attributions-/No-AI-Warranty-Klausel + Credits an menschliche Sources; AI wird als Tool (nicht Autor/Warranty-Geber) benannt. Upstream-Lizenzen (GPL-2.0 repo, GPL-3.0 loader/editor, MIT/GPL dual src-open) bleiben für ihre Anteile gültig — die Clause adicioniert keine Rechte.
+**Interpretation (dokumentiert):** "MIT No Claude Lizenz" = MIT + AI-Attributions-/No-AI-Warranty-Klausel + Credits an menschliche Sources; AI wird als Tool (nicht Autor/Warranty-Geber) benannt. Upstream-Lizenzen (GPL-2.0 repo, GPL-3.0 loader/editor, MIT/GPL dual src-open) bleiben für ihre Anteile gültig — die Clause adicioniert keine Rechte. **Update T22:** User-Feedback "bei uns gibt es kein Claude" → AI-Attribution = **Qwen4** (`local-ninfer/qwen4-35b-a3b`) allein; "No Claude" = kein Claude benutzt (Klausel-Name + Struktur bleiben; Interpretation adaptiert in LICENSE §1/§3, README "AI-Hinweis", CREDITS "AI assistance").
 
 ## 5. CREDITS.md — Sources + was genommen
 

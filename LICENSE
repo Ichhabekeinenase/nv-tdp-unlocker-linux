@@ -27,8 +27,9 @@ No-Claude / AI-Attribution Clause (additional to the MIT terms above)
 
 1. AI-assisted work.
    Parts of this project (Linux ports, daemon/GUI patches, documentation,
-   packaging) were produced with AI assistance (Claude and Qwen models, driven
-   through an agentic coding harness). The AI is a tool, not an author:
+   packaging) were produced with AI assistance (Qwen4 — local-ninfer/qwen4-35b-a3b —
+   driven through an agentic coding harness; no Claude was involved). The AI is
+   a tool, not an author:
    copyright in the human-authored portions remains with the contributors
    named above, and copyright in borrowed portions remains with the original
    authors listed in CREDITS.md.
@@ -41,10 +42,11 @@ No-Claude / AI-Attribution Clause (additional to the MIT terms above)
 
 3. Attribution of sources.
    Work taken from other projects is credited in CREDITS.md together with its
-   license and what was adapted. "No Claude" means: results are not presented
-   as Claude's work, and no AI attribution is claimed over the underlying
-   ideas, register maps, control IDs, or algorithms — those belong to their
-   human authors and upstream projects.
+   license and what was adapted. "No Claude" means: no Claude was involved in
+   this project (the AI-assisted work was done by Qwen4), results are not
+   presented as the AI's authorship, and no AI attribution is claimed over the
+   underlying ideas, register maps, control IDs, or algorithms — those belong
+   to their human authors and upstream projects.
 
 4. Redistribution.
    Redistributions must keep this license, the clause above, and CREDITS.md
