@@ -21,8 +21,7 @@ keine Garantie** — "AS IS", ohne Mängelgewähr (→ `LICENSE`: MIT-Warranty-
 Clausel + "No AI warranty").
 
 **EN — Test environment & warranty:** Verified under **Proxmox** with **Zagitta
-GPU Unlock** — everything runs in a **virtual machine** and was tested **only
-that way** (Proxmox + VM + Zagitta GPU Unlock). Other setups (bare-metal, other
+GPU Unlock** — everything runs in a **virtual machine** and was tested **only that way** (Proxmox + VM + Zagitta GPU Unlock). Other setups (bare-metal, other
 hosts/hypervisors) were **not** tested. **Absolutely no warranty** — "AS IS",
 without warranty of any kind (see `LICENSE`: MIT warranty clause + "No AI
 warranty").
