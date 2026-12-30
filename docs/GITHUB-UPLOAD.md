@@ -255,3 +255,31 @@ original make some new ones and upload them"*
 - **Commit+Push:** slimit `master` `e601be5..db15012` (URL-Token PAT, Command-Arg
   only). Token-Scrub: `git ls-files | grep github_pat` → leer. Remote-HEAD =
   Local-HEAD (db15012) ✓. Status clean.
+
+## 12. README-Features: Undervolt + Lüfter (Addendum #8+#9)
+
+User #8 (exakt): *"bei github steht noch Future *** Undervolting coming, aber
+funktioniert doch. Lösch das pack das in Features rein."*
+User #9 (exakt): *"Pack noch in die Features das mit den Lüftern rein."*
+
+- **#8 Undervolt → Features:** slimit-README hatte **"## Future features: → GPU
+  Undervolting"** (TODO/Future-Note) — aber Undervolting **funktioniert** (T19 #2:
+  NVVDD UV bis **712.5 mV**, MSVDD UV bis **731.25 mV**, `allow_undervolt`-Flag;
+  GUI-Knob-Minimum dynamisch via `OnTunerAllowUndervoltChanged`). **Future-
+  features-Section entfernt** + "GPU Undervolting (NVVDD/MSVDD rails,
+  `allow_undervolt`)" → **Features**-Sektion. nv-tdp-README: Undervolt bereits in
+  Bausteine ("inkl. Undervolt") — kein Fix nötig.
+- **#9 Lüfter → Features:** alle 5 Fan-Features in Features-Sektion (slimit
+  "## Features" + nv-tdp "## Bausteine", konsistent):
+  1. Fan-Kurven (Mem-Temp-basiert, add/remove/apply/reset)
+  2. Fan temp-source selector (höchste auto / Core/Hotspot/Mem Einzel / max-of-2 / auto)
+  3. Fan-%-Readout (live, prominent)
+  4. Fan-Tab (dedicated)
+  5. Fan-Auto-Reset (Kurve → Auto)
+  - slimit "## Features": "Fan control and curve" → 5 detaillierte Fan-Entries (EN).
+  - nv-tdp "## Bausteine": "Mem-Temp-Fan-Kurven" → "Fan-Features (Mem-Temp-Kurven
+    add/remove/apply/reset, temp-source-selector, Fan-%-Readout, Fan-Tab, Auto-Reset)" (DE).
+- **Bundle (Hinweis):** #8+#9 in EINEM Commit-Pass pro Repo — slimit: `078e45b`
+  (#8+#9 bundled, `db15012..078e45b` master); nv-tdp: `55dac93` (#9 Bausteine,
+  `8d099f6..55dac93` main). Token-Scrub: beide Repos `git ls-files | grep
+  github_pat` → **0**. Remote-HEAD = Local-HEAD ✓. Status clean ✓.
