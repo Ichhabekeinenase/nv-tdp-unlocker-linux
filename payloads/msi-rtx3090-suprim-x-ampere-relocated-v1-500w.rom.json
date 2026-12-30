@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "operation": "normalize",
+  "representation": "ampere-relocated-v1",
+  "source": "tdp-port/tdp-apply-output/edited-custom-119pct-500w.rom",
+  "source_sha256": "1ee72ec24d0f49f1ae4d017b91a26decec5bb1cfd86e6f803256de7860c8487f",
+  "source_size": 999424,
+  "output_sha256": "c588daaa40f8b8e8edbf7da2bb09b2ab6a34da709ea8b7eb595cf36b983a7cce",
+  "output_size": 495104,
+  "archival_identity_checked": false,
+  "note": "Experimental, not hardware validated. Verified only while exporting from the source ROM; inspect and verify may not recognize this payload, so re-run normalize on the source to re-verify. Transport export only. Deployment must bind and verify the original archival board identity.",
+  "output": "tdp-port/tdp-apply-output/normalized-custom-119pct-500w.bin"
+}

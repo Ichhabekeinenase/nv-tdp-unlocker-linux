@@ -1,0 +1,14 @@
+diff --git a/src/nvidia_vbios/lifecycle/boot.py b/src/nvidia_vbios/lifecycle/boot.py
+index ae0e4c9..d04cdce 100644
+--- a/src/nvidia_vbios/lifecycle/boot.py
++++ b/src/nvidia_vbios/lifecycle/boot.py
+@@ -570,6 +570,9 @@ class BootAdapter:
+                 continue
+             if not re.search(rb"(?m)^\s*linux(?:efi)?\s", stanza.data):
+                 continue
++            # Entries without an initrd (e.g. memtest86+) are not boot images.
++            if not re.search(rb"(?m)^\s*initrd(?:efi)?\s", stanza.data):
++                continue
+             _, linux, _, initrd = _linux_commands(stanza.data, variables)
+             kernel_path, boot_prefix = self._grub_resolve(linux[1])
+             if not self._matches_kernel(kernel_path, kernel):

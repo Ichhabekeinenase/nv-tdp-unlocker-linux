@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "operation": "normalize",
+  "representation": "ampere-relocated-v1",
+  "source": "tdp-port/msi-rtx3090-suprim-x.rom",
+  "source_sha256": "79fad7c3219fa5784095e0e36f2c7d963fcd1ecc8d6acd328c6fd6fac45a14bd",
+  "source_size": 999424,
+  "output_sha256": "5d16abc0c397f2dfc3a380a6bd4b3daceb7d40f02b5c1ed904e65f21cacf80f8",
+  "output_size": 495104,
+  "archival_identity_checked": false,
+  "note": "Experimental, not hardware validated. Verified only while exporting from the source ROM; inspect and verify may not recognize this payload, so re-run normalize on the source to re-verify. Transport export only. Deployment must bind and verify the original archival board identity.",
+  "output": "payloads/msi-rtx3090-suprim-x-ampere-relocated-v1.rom"
+}
