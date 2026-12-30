@@ -313,3 +313,29 @@ stehen, die funktionieren ja nicht."*
 - **Commit+Push:** slimit `master` `078e45b..6b012e8` (URL-Token PAT, Command-Arg
   only). nv-tdp: README clean (kein Fix) — nur Report. Token-Scrub: beide Repos
   `git ls-files | grep github_pat` → **0**. Remote-HEAD = Local-HEAD ✓.
+
+## 14. slimit: ALLE Original-Repo Download-/Install-Links entfernt (Addendum #11)
+
+User (exakt): *"unter slimit stehen immer noch download Links vom Original Repo,
+die müssen alle weg."*
+
+- **Problem:** slimit-README (+ Repo) hatte noch Original-Repo-Referenzen
+  (`ssprea/*`, AUR `slimit-gpu*`) — #10 war partial (nur Build-Clone + cd-Dirs).
+- **Fix (slimit, Commit `198e10e`, `6b012e8..198e10e` master):**
+  - **README:** Wiki-Link (`ssprea-nvidia-control/wiki`) → Plain-Text
+    "Highly customizable"; **Install-Sektion** (APT-Repo `ssprea/snvctl-apt-repo`
+    + "Deb packages in releases" + AUR `slimit-gpu`/`slimit-gpu-git` + AUR-Clone +
+    `yay -S`) → **"Build from source — see Building"** + `make deb`/`dpkg`-Pointer.
+    README-URLs → nur Fork (clone ×2 `Ichhabekeinenase/slimit.git` + companion ×3).
+  - **nfpm.yaml ×3:** `homepage: ssprea/slimit` → **`Ichhabekeinenase/slimit`**
+    (Package-Metadata-Link → Fork). maintainer/vendor `ssprea` = Attribution → bleibt.
+  - **Workflow `release-linux.yml`:** APT-Repo-Steps (checkout `ssprea/snvctl-apt-repo`
+    + GPG + copy/update; brauchte ssprea-Secrets, Fork hat 0 Releases → lief nie)
+    → **entfernt**; Workflow bleibt fork-self-contained (Build + GitHub-Release).
+- **Bleibt (dokumentiert, KEINE Download-Links):** `CREDITS.md` ssprea-Attribution
+  (Ausnahme), "Formerly known as ssprea-nvidia-control" (Name-Note, kein URL),
+  `LOCAL-CHANGES.diff` (Delta-Text), Makefile-kommentierte Dateinamen, `.cs`-
+  Namespace-Identifiers, nfpm maintainer/vendor (Attribution). Repo-weit 19
+  Rest-Treffer = nur diese (README-URLs: ssprea/aur → **0**).
+- **Verify:** README aur/apt/yay → 0; workflow ssprea → 0; token-scrub 0;
+  Remote=Local-HEAD (`198e10e`); #7-Screenshots + #8/#9-Features + #10-Links intakt.
