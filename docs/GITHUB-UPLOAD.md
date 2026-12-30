@@ -228,3 +228,30 @@ das es absolout keine Garantie gibt."*
 - **Commits+Push:** nv-tdp-unlocker-linux `main` + slimit `master` (URL-Token
   `x-access-token:<PAT>@github.com`, PAT nur Command-Arg). Token-Scrub:
   `git ls-files | grep github_pat` → beide Repos leer.
+
+## 11. slimit-Fork Screenshots — NEUE enhanced GUI-Captures (Addendum #7)
+
+User (exakt): *"You uploaded the wrong screenshots to slimit, these are the
+original make some new ones and upload them"*
+
+- **Problem:** slimit-README (`Ichhabekeinenase/slimit`, Fork `ssprea/slimit`)
+  referenzierte **externes ibb.co-Screenshot** (upstream-Original, vom Fork
+  geerbt) — NICHT die enhanced GUI (T12–T22).
+- **Fix:** **NEUE Screenshots** der **enhanced GUI** capturen + zu slimit-Repo
+  uploaden:
+  - **4/4 Tabs** (Status/Tuning/Fan/Experte — Experte via **Experten-Modus-Toggle**
+    ON): `docs/screenshots/{status,tuning,fan,experte}.png` (1255×760, 78–97 KB).
+  - **Enhanced GUI visible:** Live-Telemetrie (Temp/Takt/Leistung/Auslastung),
+    NVVDD/MSVDD-Rails (aktuell vs. Ziel), XBAR-Offset/Ratio, OC-Profil,
+    Silicon-Tuner-Knobs (Experten-Modus), Experten-Telemetrie (NVVDD-Strom/Max,
+    XBAR live, MCLK-Offset live) — T12–T22-Features ✓.
+  - **Method:** :0-GUI (pid 145500, `__GLX_VENDOR_LIBRARY_NAME=mesa`) + AT-SPI
+    `page tab`-select (`do_action`) + **python-Xlib `get_image`** (ZPixmap;
+    Xwayland-verlässlich — `scrot`/`grim` auf Xwayland = Black; Xlib = echte
+    Pixels, 608/608 non-black) + PIL-BGRA→RGBA. Toggle-Experten-Modus ON →
+    Experte-Tab → select → capture → Toggle OFF + Status restored.
+  - **README:** slimit-README-Screenshots-Sektion → **lokale** enhanced
+    Screenshots ersetzt ibb.co-Original-Referenz (4 Tabs, `docs/screenshots/*`).
+- **Commit+Push:** slimit `master` `e601be5..db15012` (URL-Token PAT, Command-Arg
+  only). Token-Scrub: `git ls-files | grep github_pat` → leer. Remote-HEAD =
+  Local-HEAD (db15012) ✓. Status clean.
