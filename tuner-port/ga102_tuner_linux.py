@@ -338,6 +338,9 @@ class GA102SiliconTuner:
         gddr6x_c  = round(max(tv[6], tv[7]) / 256.0, 2)
 
         return {
+            # T23: ALL thermal sensor slots (raw, °C) — user wants every sensor visible.
+            "thermal_raw_c": [round(v / 256.0, 2) for v in tv],
+            "thermal_slots": [i for i, v in enumerate(tv) if v != 0],
             "core_c": core_c,
             "hotspot_c": hotspot_c,
             "gddr6x_c": gddr6x_c,

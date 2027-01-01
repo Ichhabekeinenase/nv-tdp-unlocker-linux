@@ -1456,7 +1456,9 @@ def execute_apply_flow(
         enroll_res = run_loader(["system", "enroll", "--profile", str(prepare_res["profile"])])
         kernel = os.uname().release
         # enable requires a ready state: reconcile builds modules + boot entry first (T8-proven order).
-        reconcile_res = run_loader(["system", "reconcile", "--kernel", kernel])
+        # --select-default: loader preserves the normal boot entry by default (VBIOS_BLOCKED without
+        # it); select the new VBIOS build as default so the TDP override loads at boot (T23, 600W).
+        reconcile_res = run_loader(["system", "reconcile", "--kernel", kernel, "--select-default"])
         enable_res = run_loader(["system", "enable", "--kernel", kernel])
 
         unload_sh = write_unload_batch(out_dir, loader_cli, gpu_index=gpu_index)

@@ -339,3 +339,13 @@ die müssen alle weg."*
   Rest-Treffer = nur diese (README-URLs: ssprea/aur → **0**).
 - **Verify:** README aur/apt/yay → 0; workflow ssprea → 0; token-scrub 0;
   Remote=Local-HEAD (`198e10e`); #7-Screenshots + #8/#9-Features + #10-Links intakt.
+
+## 15. T23 — Alle NVAPI-Temp-Sensoren Readout + 600W Power-Limit + slimit-Refs (User-Ask)
+
+- **User-Ask:** "Kannst du mir noch ein VRM Temp auselesen machen? und ein 600w limit." → Update: "Mach einfach alle Temp sensoren die du findest, ich will alle sehen".
+- **Sensor-Quelle:** NVAPI `ThermalSensorsGetStatus` (id 0x000200A8 v2, mask 0xFF) → 16 int32-Slots (°C = raw/256). GA102 = **8 live Slots** (Kern/Hotspot/Alt/Sensor#3/#5/GDDR6X#1/#2). **KEIN VRM-Sensor** (NV_THERMAL_TARGET POWER_SUPPLY/BOARD nicht exposed; NVML GPU-only types 1–5 rc=2) → VRM/MOS-Row "kein Sensor (GA102)".
+- **Tuner:** `ga102_tuner_linux.py` `get_telemetry` += `thermal_raw_c` + `thermal_slots`; Install `/usr/local/lib/nv-tdp-unlocker/tuner-port/` (Daemon-Drop-In `SLIMIT_TUNER_SCRIPT`). Live ✓.
+- **GUI:** VM `TelemThermalSensorLines` + Polling-Parse + Dispatcher; XAML Status/Experte ItemsControl + VRM/MOS-Row. Build 0W/0E. Install `slimit-gui`(+`.bin`) `.bak-t23`. **AT-SPI:** 8 Slots + VRM-Row live ✓.
+- **slimit-Refs:** README L51–52 Windows-Leftover entfernt; L2 Name-Note bleibt. Commit `ff6813a` pushed (198e10e..ff6813a master).
+- **600W:** tdp-port `--tdp-pct 150` → clamp 600 (`THREE_CONN_ABSOLUTE_TGP_CAP_W=600`). `power_max_w=600` **enrolled+installed ✓** (config_sha 0f500b72). Reconcile **`--select-default`** (Loader preserves normal entry → VBIOS_BLOCKED); trials.log 0664 (umask 0002) → untrusted → **umask 022** → 0644. Script-Fix tdp-port reconcile += `--select-default`. Reconcile → **ready (VBIOS_READY)**; enable → **published, triggers_enabled=true** ✓. **600W ab Reboot** (VIX boot-load); power 500/500 bis Reboot. Reboot = User-Konsent.
+- **Verify:** Sensoren live (8 Slots) ✓; 600W enrolled+installed ✓ (Reboot pending); slimit remote=local `ff6813a` ✓; token-scrub 0; AT-SPI 8-Slots+VRM-Row ✓.

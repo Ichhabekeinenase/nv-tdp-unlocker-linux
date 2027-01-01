@@ -379,3 +379,38 @@ User-Feedback: „Ich pass xbar offset an aber nichts passiert? live readout geh
 
 ### Final-State T20 (kanonisch, restored)
 - XBAR freq_khz=**50000** (+50), mem_deltas last=**500000** (+500), therm=**90**, NVVDD/MSVDD rel=**1081.25** ✓. power.limit=**500.00 W** ✓. Fan=**Auto** (83%) ✓. nvidia-smi clocks.mem=10001/clocks.sm=1965 ✓. KEIN Reboot/unbind/bind/rom-dump/diag-unlock.
+
+## T23 — Alle NVAPI-Temp-Sensoren Readout + 600W Power-Limit + slimit-Refs — **DONE**
+
+User (exakt): *"Kannst du mir noch ein VRM Temp auselesen machen? und ein 600w limit."* + Update: *"Mach einfach alle Temp sensoren die du findest, ich will alle sehen"*.
+
+### (1) Sensor-Quelle: NVAPI ThermalSensorsGetStatus (Mask-API, 16 Slots)
+- **Kein dedizierter VRM/POWER_SUPPLY/BOARD-Sensor auf GA102** via `ThermalSensorsGetStatus` (NVAPI id `0x000200A8` v2, mask `0xFF`). NVML `nvmlDeviceGetTemperatureSensors` = undefined-symbol in `libnvidia-ml.so.1`; `nvmlDeviceGetTemperature` nur Typ 0 (GPU) → NVML = GPU-only.
+- **Tuner `get_telemetry()`** readet bereits `ThermalSensorsGetStatus` → Buffer-Offset `0x28` = 16×int32 (°C = raw/256). **16-Slot-Dump** = vollständig. Verifizierte Mapping (Tuner): core=tv[0], hotspot=tv[1], gddr6x=max(tv[6],tv[7]). Slots 2/4 = Kern/Hotspot-Alt, 3/5 = weitere, 6/7 = GDDR6X. Slots 8–15 = 0 (inaktiv).
+- **VRM:** kein eigener Sensor → GUI zeigt "VRM/MOS: kein Sensor (GA102)" (ehrlich) + alle 8 aktiven Slots live.
+
+### (2) Tuner-Extend: thermal_raw_c + thermal_slots
+- `tuner-port/ga102_tuner_linux.py` `get_telemetry()` Return-Dict += `"thermal_raw_c": [round(v/256.0,2) for v in tv]` + `"thermal_slots": [i for i,v in enumerate(tv) if v!=0]`. py_compile ok. Live: 8 Slots non-zero, Werte live.
+- **Install-Pfad:** Daemon-Drop-In `SLIMIT_TUNER_SCRIPT=/usr/local/lib/nv-tdp-unlocker/tuner-port/ga102_tuner_linux.py` → edited Tuner per pkexec an install-Pfad kopiert (`.bak-t23`) → Daemon-Telemetrie (TTL 1s) enthält jetzt thermal_raw_c → GUI-Parse.
+
+### (3) GUI: Alle-Sensoren-Readout (Status + Experte)
+- **ViewModel** (`MainWindowViewModel.cs`): `_telemThermalSensorLines` (ObservableCollection<string>); Polling parse `tele["thermal_raw_c"]` → pro Slot `si` (skip ≤0) Name-Switch (0=Kern,1=Hotspot,2=Kern-Alt,3=Sensor#3,4=Hotspot-Alt,5=Sensor#5,6=GDDR6X#1,7=GDDR6X#2) → `"Name: XX °C"`; Dispatcher → TelemThermalSensorLines.
+- **XAML** (`MainWindow.axaml`): Status "Temperaturen"-Card += VRM/MOS-Row ("kein Sensor (GA102)") + cardSub "Alle NVAPI-Temperatursensoren (live):" + ItemsControl (TelemThermalSensorLines). Experte-Telemetrie-Card += identische ItemsControl.
+- **Build/Install:** `make publish` (SLimit.Gui) **0W/0E** → pkexec cp publish/SLimit.Gui → `/usr/local/bin/slimit-gui` + `slimit-gui.bin` (`.bak-t23`), md5 `523d3470…` = Build = Install ✓. GUI-Relaunch (DISPLAY=:0) → pid 62261.
+
+### (4) AT-SPI-Verify: alle 8 Slots live rendern
+- Status-Tab SELECTED. **Sensor-Rows (label):** Kern 62.3 °C, Hotspot 73.6 °C, **Kern (Alt-Sensor) 62.3 °C**, Sensor #3 64.4 °C, **Hotspot (Alt-Sensor) 72.4 °C**, Sensor #5 64.3 °C, GDDR6X #1 68.8 °C, GDDR6X #2 67.4 °C — **alle 8 NVAPI-Slots live** ✓✓. VRM/MOS + "kein Sensor (GA102)" ✓. GUI-Log: keine errors. Daemon connected ✓.
+
+### (5) slimit-Refs (Task 3)
+- README L51–52 Windows-Instruction ("snvctl CLI tool exe … run as administrator") → **entfernt** (Linux-Fork). L2 "Formerly known as ssprea-nvidia-control" = Name-Note → **bleibt** (Attribution). Commit slimit `ff6813a` (198e10e..ff6813a master; README + VM + XAML, +47/-4). Token-Scrub 0, remote=local ✓.
+
+### (6) Snapshot-Fix (nvbios system install BOOTSTRAP_BLOCKED)
+- `nvbios system install` → **BOOTSTRAP_BLOCKED: immutable snapshot changed or contains foreign files**. Root-Cause: `_snapshot()` vergleicht `actual` (ALLE Snapshot-Files rglob) vs `records` (gefiltert .py/.json/…); Snapshot-Dir (`/usr/local/lib/nvidia-vbios-tools/releases/<rel>/nvidia_vbios`) war mit `__pycache__/*.pyc` **polluiert** (Runtime-Ausführung schrieb .pyc into Snapshot) → actual(59) ≠ records(39). **Fix:** pkexec .pyc/__pycache__ aus Snapshot-Dir gelöscht (59→39) → Match → dry-run-Install ok.
+
+### (7) 600W Power-Limit — Result
+- **Pfad:** tdp-port `--apply --tdp-pct 150` → raw 630 → clamp **600** (`THREE_CONN_ABSOLUTE_TGP_CAP_W=600`). Stock-ROM-Backup `backup-stock-gpu0-20261230-113102.rom` (999424 B) als Basis.
+- **Apply:** `edit` (power_max_w=600) → `normalize` (ampere-relocated-v1) → `prepare` → `disable` → `install` → `enroll` ✓ (config_sha 0f500b72; enrolled+installed True).
+- **Reconcile-Fix:** Loader `reconcile` preserved normal boot entry → VBIOS_BLOCKED → **`--select-default`** (select new build). trials.log Mode **0664** (umask 0002) → untrusted → **`umask 022`** → 0644 trusted. Script-Fix: tdp-port L1461 reconcile += `--select-default`.
+- **Result:** reconcile → state **"ready"** (VBIOS_READY) ✓; enable → state **"published"**, ready=true, **triggers_enabled=true** ✓; status enrolled/installed True, last_marker **VBIOS_READY** ✓✓.
+- **nvidia-smi:** power.limit/max_limit = **500/500** (aktuelle Session — 600W **ab Reboot**; VIX-Loader boot-load). Kernel 7.0.0-56-generic; driver-source 620.85.02.
+- **Reboot-Note:** 600W aktiv ab **Reboot** (VBIOS-Override boot-load); Reboot = User-Konsent. Danach `power.max_limit=600` → `nvidia-smi -pl 600` gültig.
